@@ -1,0 +1,45 @@
+# free-proxy-collector as a service on a single host.
+#
+#   echo "FPC_API_TOKEN=$(openssl rand -hex 24)" > .env
+#   docker compose up -d --build        # the static image: the lists only
+#
+# The captcha collectors (opt-in, README "Captcha collectors") need the full
+# image with Chromium and a solver key; put both into .env:
+#
+#   FPC_TARGET=full
+#   FPC_RUCAPTCHA_KEY=<your key>
+#
+# The API and the gateway are bound to loopback. The gateway has no
+# authentication: publish it to a private network at most, never to the internet.
+
+services:
+  fpc:
+    build:
+      context: .
+      target: ${FPC_TARGET:-static}
+    image: free-proxy-collector:local-${FPC_TARGET:-static}
+    environment:
+      FPC_API_TOKEN: ${FPC_API_TOKEN:?set FPC_API_TOKEN in .env}
+      FPC_LISTEN: ":8080"
+      FPC_GATEWAY_LISTEN: ":3128"
+      FPC_STATE_FILE: /data/state.json
+      FPC_LOG_FORMAT: console
+      # Empty: the captcha collectors stay off.
+      FPC_RUCAPTCHA_KEY: ${FPC_RUCAPTCHA_KEY:-}
+      FPC_CAPTCHA_DAILY: ${FPC_CAPTCHA_DAILY:-10}
+    ports:
+      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:3128:3128"
+    volumes:
+      - fpc-data:/data
+    tmpfs:
+      - /tmp:size=512m
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    # Room for Chrome during a captcha run; the static image needs far less.
+    mem_limit: 1g
+    restart: unless-stopped
+
+volumes:
+  fpc-data:

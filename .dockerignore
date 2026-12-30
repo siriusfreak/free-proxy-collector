@@ -1,0 +1,11 @@
+# Only the sources go into the build: never a config.yaml (it may hold a
+# paid API key), res.json or the local state.
+*
+!go.mod
+!LICENSE
+!go.sum
+!cmd/
+!config/*.go
+!internal/
+!pkg/
+**/*_test.go

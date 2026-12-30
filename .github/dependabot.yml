@@ -1,0 +1,23 @@
+version: 2
+updates:
+  - package-ecosystem: gomod
+    directory: /
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      golang-x:
+        patterns: ["golang.org/x/*"]
+    ignore:
+      # chromedp 0.17 and later break the captcha collectors' navigation
+      # (CHANGELOG, 0.16); bump it by hand with a live check.
+      - dependency-name: github.com/chromedp/chromedp
+        versions: [">= 0.17.0"]
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly

@@ -1,0 +1,7 @@
+.idea
+*config.yaml
+/bin/
+/.local/
+/local.mk
+/res.json
+.env

@@ -1,0 +1,34 @@
+# The one-shot command: free-proxy-collector --config config/config.yaml
+# Copy this file to config/config.yaml (ignored by git: it may hold a paid key).
+
+# Only the captcha collectors (free-proxy-cz, free-proxy-lists-net) use the
+# solver. Leave apiKey empty and list only plain lists below to run without it.
+ruCaptcha:
+  apiKey: ""
+  rateLimit: 1     # solver API requests per second (serve --config uses it too)
+  timeOut: 30s     # of one HTTP request to the solver (serve --config too)
+
+# What to read. A name of a built-in list (docs/SOURCES.md) is read over HTTPS;
+# free-proxy-cz and free-proxy-lists-net are the captcha collectors (Chrome and
+# a solver key needed). The key is spelt "nane" in this file format.
+collectors:
+  - nane: github-monosans-http
+  - nane: github-monosans-socks5
+  - nane: github-vmheaven-https
+#  - nane: free-proxy-cz
+#    timeout: 20m
+#    pageOpenTries: 3
+#    captchaBypassTries: 3
+#    captchaBypassTimeout: 3m
+
+# Keep only the proxies through which this URL answers (empty: keep all).
+check:
+  target: https://api.ipify.org
+  workers: 32
+  timeout: 8s
+  maxAlive: 0      # stop after this many live ones; 0 = check all
+
+# Where the result goes.
+pusher:
+  type: json
+  fileName: res.json
