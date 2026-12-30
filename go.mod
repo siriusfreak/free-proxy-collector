@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	github.com/antchfx/htmlquery v1.3.0
-	github.com/chromedp/cdproto v0.0.0-20260714215040-dc233986426f
+	github.com/chromedp/cdproto v0.162.7
 	github.com/chromedp/chromedp v0.16.0
 	github.com/spf13/cobra v1.7.0
 	github.com/viney-shih/go-lock v1.1.2
@@ -15,7 +15,6 @@ require (
 
 require (
 	github.com/antchfx/xpath v1.2.3 // indirect
-	github.com/chromedp/sysutil v1.1.0 // indirect
 	github.com/go-json-experiment/json v0.0.0-20260623181947-01eb4420fa68 // indirect
 	github.com/gobwas/httphead v0.1.0 // indirect
 	github.com/gobwas/pool v0.2.1 // indirect
